@@ -26,7 +26,7 @@ export type Presentation = 0 | 1;
 
 export type PresentationKey = 'emoji' | 'text';
 
-export type Qualifier = 0 | 1 | 2;
+export type Qualifier = 0 | 1 | 2 | 3;
 
 export type Shortcode = string;
 
@@ -154,11 +154,10 @@ export type SubgroupKey =
 
 export type Unicode = string;
 
-export interface CompactEmoji
-	extends Pick<
-		Emoji,
-		'emoticon' | 'group' | 'hexcode' | 'label' | 'order' | 'shortcodes' | 'tags'
-	> {
+export interface CompactEmoji extends Pick<
+	Emoji,
+	'emoticon' | 'group' | 'hexcode' | 'label' | 'order' | 'shortcodes' | 'tags'
+> {
 	/** List of skin tones as emoji objects. */
 	skins?: CompactEmoji[];
 	/** Either the emoji or text presentation Unicode character. */
@@ -193,7 +192,10 @@ export interface Emoji {
 	skins?: Emoji[];
 	/** The categorical subgroup the emoji belongs to. Undefined for uncategorized emojis. */
 	subgroup?: Subgroup;
-	/** An array of localized keywords, provided by CLDR, to use for searching and filtering. */
+	/**
+	 * An array of localized keywords, provided by CLDR, to use for searching and filtering. Keywords
+	 * keep their CLDR casing, so fold the case when searching, and do not repeat the label.
+	 */
 	tags?: string[];
 	/** Text presentation unicode character. */
 	text: Unicode;
@@ -290,6 +292,14 @@ export interface PermutationOptions {
 }
 
 export type CDNUrlFn = (path: string, version: string) => string;
+
+declare global {
+	// Declared so these types also compile without the DOM library, such as in Node.js. It merges
+	// with the real `RequestInit` when the DOM or Node.js types provide one, which only an
+	// interface can do.
+	// eslint-disable-next-line @typescript-eslint/no-empty-interface
+	interface RequestInit {}
+}
 
 export interface FetchFromCDNOptions extends RequestInit {
 	/** Cache the response in local storage instead of session storage. Defaults to `false`. */

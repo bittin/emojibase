@@ -5,6 +5,7 @@ import type {
 	PermutationOptions,
 	Presentation,
 	Qualifier,
+	ShortcodePreset,
 	SkinTone,
 	SkinToneKey,
 } from './types';
@@ -22,6 +23,9 @@ export const MALE: Gender = 1;
 export const FULLY_QUALIFIED: Qualifier = 0;
 export const MINIMALLY_QUALIFIED: Qualifier = 1;
 export const UNQUALIFIED: Qualifier = 2;
+// Skin tone and hair components, which display on their own but are not offered for input.
+// http://unicode.org/reports/tr51/#def_rgi_emoji_qualification
+export const COMPONENT: Qualifier = 3;
 
 export const LIGHT_SKIN: SkinTone = 1;
 export const MEDIUM_LIGHT_SKIN: SkinTone = 2;
@@ -48,9 +52,9 @@ export const SKIN_KEY_DARK: SkinToneKey = 'dark';
 
 // Important release versions and locales in generating accurate data.
 
-export const LATEST_EMOJI_VERSION = '17.0';
-export const LATEST_UNICODE_VERSION = '17.0.0';
-export const LATEST_CLDR_VERSION = '48';
+export const LATEST_EMOJI_VERSION = '18.0';
+export const LATEST_UNICODE_VERSION = '18.0.0';
+export const LATEST_CLDR_VERSION = '49';
 
 export const FIRST_UNICODE_EMOJI_VERSION = '6.0.0';
 export const EMOJI_VERSIONS = [
@@ -69,6 +73,7 @@ export const EMOJI_VERSIONS = [
 	'15.1',
 	'16.0',
 	'17.0',
+	'18.0',
 ];
 export const UNICODE_VERSIONS = [
 	'6.0',
@@ -88,6 +93,7 @@ export const UNICODE_VERSIONS = [
 	'15.1',
 	'16.0',
 	'17.0',
+	'18.0',
 ];
 
 export const SUPPORTED_LOCALES: Locale[] = [
@@ -119,6 +125,19 @@ export const SUPPORTED_LOCALES: Locale[] = [
 	'vi', // Vietnamese
 	'zh', // Chinese
 	'zh-hant', // Chinese (Traditional)
+];
+
+export const SHORTCODE_PRESETS: ShortcodePreset[] = [
+	'cldr',
+	'cldr-native',
+	'discord', // Alias for joypixels
+	'emojibase',
+	'emojibase-legacy',
+	'emojibase-native',
+	'github',
+	'iamcal',
+	'joypixels',
+	'slack', // Alias for iamcal
 ];
 
 // Special options for emoticon permutations.
